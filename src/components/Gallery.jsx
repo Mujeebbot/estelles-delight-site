@@ -34,7 +34,7 @@ import newSmallChops        from '../assets/images/IMG-20260927-WA0275.jpg'
 
 const images = [
   { src: chinchinFlatlay,    alt: 'Chin-Chin flatlay styled with spices' },
-  { src: newPies,            alt: 'Estelle\'s Delight pies and puff-puff gift boxes' },
+  { src: newPies,            alt: 'Estelle\'s Delight pies and puff-puff boxes' },
   { src: chinchinLifestyle,  alt: 'Crunchy Chin-Chin lifestyle tub' },
   { src: newGrazingBox,      alt: 'Small chops full event grazing box' },
   { src: piesOne,            alt: 'Tray of golden handcrafted pies' },

@@ -6,7 +6,7 @@ import piesImg       from '../assets/images/hero-pies.jpg'
 import smallChopsImg from '../assets/images/IMG-20260927-WA0281.jpg'
 import grillsImg     from '../assets/images/IMG-20260927-WA0267.jpg'
 import puffpuffImg   from '../assets/images/IMG-20260927-WA0266.jpg'
-import drinksImg     from '../assets/images/IMG-20260927-WA0269.jpg'
+import drinksImg     from '../assets/images/drinks-lineup.webp'
 
 const SLIDE_MS = 6000
 
@@ -38,7 +38,7 @@ const slides = [
     eyebrow: 'The party platter',
     line1: 'Small Chops,', line2: 'Big Celebrations.',
     desc: 'Spring rolls, samosas, puff-puff, gizzards and more, boxed up and ready for your table.',
-    cta: 'Shop Small Chops', href: '/shop/smallchops',
+    cta: 'Shop Platters', href: '/shop/platters',
     tickerLabel: 'On the platter', ticker: ['Spring rolls', 'Samosas', 'Meat pies', 'Puff-puff', 'Gizzard skewers', 'Pepper wings', 'Drumsticks'],
     note: 'Your guests will ask who made it.', chip: ['From', '$200'],
   },
@@ -57,17 +57,17 @@ const slides = [
     line1: 'Pillowy, Golden,', line2: 'Dangerously Good.',
     desc: 'Soft, warm and lightly sweet, fried to order. You will not stop at one.',
     cta: 'Order Puff-Puff', href: '/shop/puffpuff',
-    tickerLabel: 'Flavours', ticker: ['Nutmeg original', 'Chilly', 'Ginger', 'Coconut', 'Cinnamon', 'Banana', 'Chocolate', 'Chocolate chip', 'Glaze toppings'],
+    tickerLabel: 'Flavours', ticker: ['Nutmeg original', 'Chilly', 'Coconut', 'Cinnamon', 'Chocolate', 'Chocolate chip', 'Dessert boxes', 'Glaze toppings'],
     note: 'Best eaten warm.', chip: ['From', '$1'],
   },
   {
     key: 'drinks', img: drinksImg, pos: '50% 50%',
     eyebrow: 'Mocktails and zobo',
     line1: 'Sip Something', line2: 'Fresh and Fruity.',
-    desc: 'Alcohol-free mocktails and hibiscus zobo, canned cold and made for every occasion.',
+    desc: 'REFRESH mocktails and hibiscus zobo, alcohol-free, canned cold, plus a 5L pouch for the party.',
     cta: 'Shop Drinks', href: '/shop/drinks',
-    tickerLabel: 'On the menu', ticker: ['Classic Mint Mojito', 'Kiwi Mojito', 'Blue Lagoon', 'Ocean Mist', 'Citrus Breeze', 'Golden Sunrise', 'Strawberry Crush', 'Chapman Classic', 'Berry Royale', 'Yuzu Spark', 'Dragon Splash', 'Lavender Dream', 'Tropical Citrus Zobo'],
-    note: 'All the flavour, zero alcohol.', chip: ['Per can', '$10'],
+    tickerLabel: 'On the menu', ticker: ['Tropical Glow', 'Apricot Blush', 'Peach Whisper', 'Jade Rush', 'Violet Bloom', 'Tropical Citrus Zobo', '5L party pouch', 'Alcohol-free'],
+    note: 'All the flavour, zero alcohol.', chip: ['From', '$10'],
   },
 ]
 

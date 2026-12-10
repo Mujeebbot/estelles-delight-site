@@ -1,6 +1,6 @@
 import Reveal from './Reveal.jsx'
-import founderMarketStall from '../assets/images/founder-market-stall.webp'
-import founderDoughProcess from '../assets/images/founder-dough-process.webp'
+import founder from '../assets/images/story-owner.webp'
+import founderApron from '../assets/images/story-apron.webp'
 
 export default function Story() {
   return (
@@ -8,8 +8,8 @@ export default function Story() {
       <div className="wrap">
         <div className="story-grid">
           <Reveal className="story-imgs" variant="slideLeft">
-            <img className="main-img" src={founderMarketStall} alt="Estelle's Delight founder at a Perth market stall" />
-            <img className="float-img" src={founderDoughProcess} alt="Hand-rolling Chin-Chin dough" />
+            <img className="main-img" src={founder} alt="The founder of Estelle's Delight" loading="lazy" decoding="async" />
+            <img className="float-img" src={founderApron} alt="Holding the Estelle's Delight apron and cap" loading="lazy" decoding="async" />
           </Reveal>
           <Reveal className="story-text" variant="slideRight" delay={0.15}>
             <p className="kicker">Our story</p>

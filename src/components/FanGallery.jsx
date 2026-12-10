@@ -7,32 +7,38 @@ import img01 from '../assets/images/chinchin-flatlay.webp'
 import img02 from '../assets/images/IMG-20260927-WA0266.jpg'
 import img03 from '../assets/images/chinchin-lifestyle-tub.webp'
 import img04 from '../assets/images/IMG-20260927-WA0267.jpg'
-import img05 from '../assets/images/pies-tray-1.webp'
 import img06 from '../assets/images/IMG-20260927-WA0272.jpg'
 import img07 from '../assets/images/puffpuff-strawberry.webp'
 import img08 from '../assets/images/IMG-20260927-WA0275.jpg'
-import img09 from '../assets/images/drinks-zobo-chapman.webp'
 import img10 from '../assets/images/chinchin-tubs-group.webp'
 import img11 from '../assets/images/catering-box-full.webp'
-import img12 from '../assets/images/puffpuff-pies-boxes.webp'
-import img13 from '../assets/images/market-table-closeup.webp'
-import img14 from '../assets/images/chinchin-strips-lifestyle.webp'
-import img15 from '../assets/images/smallchops-handheld.webp'
 import img16 from '../assets/images/drinks-refresh-cans.webp'
 import img17 from '../assets/images/IMG-20260927-WA0270.jpg'
-import img18 from '../assets/images/catering-boxes-rows.webp'
 import xtra0 from '../assets/images/IMG-20260927-WA0298.jpg'
 import xtra1 from '../assets/images/IMG-20260927-WA0301.jpg'
 import xtra2 from '../assets/images/IMG-20260927-WA0305.jpg'
 import xtra3 from '../assets/images/IMG-20260927-WA0307.jpg'
-import xtra4 from '../assets/images/IMG-20260927-WA0285.jpg'
 import xtra5 from '../assets/images/IMG-20260927-WA0273.jpg'
+// new professional photography
+import nStack   from '../assets/images/drinks-stack.webp'
+import nPouch   from '../assets/images/drink-pouch-5l.webp'
+import nViolet  from '../assets/images/can-violet.webp'
+import nApricot from '../assets/images/can-apricot.webp'
+import nPieLg   from '../assets/images/pie-large-new.webp'
+import nPieMd   from '../assets/images/pie-medium-new.webp'
+import nDessert from '../assets/images/puff-dessert-full.webp'
+import nDessert2 from '../assets/images/puff-dessert-2.webp'
+import nMega    from '../assets/images/platter-mega.webp'
+import nJars    from '../assets/images/cc-2l-new.webp'
+import nBags    from '../assets/images/cc-800g-new.webp'
+import nPacks   from '../assets/images/event-addons.webp'
 
 const IMAGES = [
-  img01, img02, img03, img04, img05, img06,
-  img07, img08, img09, img10, img11, img12,
-  img13, img14, img15, img16, img17, img18,
-  xtra0, xtra1, xtra2, xtra3, xtra4, xtra5,
+  img01, nStack, img02, nPieLg, img03, nDessert,
+  img04, nPouch, img06, nJars, img07, nMega,
+  img08, nViolet, img10, nPieMd, img11, nPacks,
+  img16, nDessert2, img17, nBags, xtra0, nApricot,
+  xtra1, xtra2, xtra3, xtra5,
 ]
 
 

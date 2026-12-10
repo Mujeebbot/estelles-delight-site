@@ -15,8 +15,8 @@ const items = [
   { key: 'smallchops', img: smallChopsImg, name: 'Party Platters',     sub: 'Small chops for a crowd', price: 'From $200', href: '/shop/platters' },
   { key: 'grills',     img: grillsImg,     name: 'Grills',            sub: 'Bold, smoky, spiced',    price: 'From $5', href: '/shop/smallchops' },
   { key: 'puffpuff',   img: puffpuffImg,   name: 'Puff Puff',         sub: 'Pillowy and golden',     price: 'From $1', href: '/shop/puffpuff' },
-  { key: 'drinks',     img: drinksImg,     name: 'Mocktails & Zobo',  sub: 'Fresh, alcohol-free',    price: '$10 / can', href: '/shop/drinks' },
-  { key: 'events',     img: eventsImg,     name: 'Event Packs',       sub: 'Your event, handled',    price: 'From $15', href: '/shop/platters' },
+  { key: 'drinks',     img: drinksImg,     name: 'Mocktails & Zobo',  sub: 'Fresh, alcohol-free',    price: 'From $10', href: '/shop/drinks' },
+  { key: 'events',     img: eventsImg,     name: 'Event Packs',       sub: 'Your event, handled',    price: 'From $9', href: '/shop/events' },
 ]
 
 

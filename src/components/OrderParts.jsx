@@ -1,6 +1,8 @@
 import { useId, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import Icon from './Icon.jsx'
-import { CATALOGUE, CHINCHIN_SIZES, CHINCHIN_CATEGORIES, SOLD_OUT_FLAVOURS, money } from '../data/menu.js'
+import { CATALOGUE, CHINCHIN_SIZES, CHINCHIN_CATEGORIES, SOLD_OUT_FLAVOURS, MOQ_RULES, money } from '../data/menu.js'
+import { flavours } from '../data/flavours.js'
 
 /** Open/close section with a chevron. Shows a small count when something inside is in the cart. */
 export function Accordion({ title, meta, count = 0, defaultOpen = true, level = 'h4', className = '', children }) {
@@ -24,6 +26,25 @@ export function Accordion({ title, meta, count = 0, defaultOpen = true, level = 
 const isWide = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 621px)').matches
 export { isWide }
 
+/** "x each" / "x per pack", plus the item's own minimum when it has one. */
+export const priceText = (it) => `${money(it.price)} ${it.unit || 'each'}${!it.moqKey && it.min > 1 ? `, minimum ${it.min}` : ''}`
+
+/** Live progress toward a minimum that spans several items ("6 cans, any mix"). */
+export function MoqNotice({ cart, rule }) {
+  const r = MOQ_RULES[rule]
+  if (!r) return null
+  const have = cart.list.filter(l => l.moqKey === rule).reduce((n, l) => n + l.qty, 0)
+  const ok = have >= r.total
+  return (
+    <p className={`moq-notice${ok ? ' ok' : have > 0 ? ' warn' : ''}`} role="status">
+      <Icon name={ok ? 'check' : 'clock'} size={16} stroke={2.4} />
+      {ok ? `Minimum reached: ${have} ${r.noun}.`
+        : have > 0 ? `${have} of ${r.total} ${r.noun} added. Add ${r.total - have} more to order.`
+        : `Minimum order is ${r.total} ${r.noun}, any combination.`}
+    </p>
+  )
+}
+
 /** Quantity stepper used for every line. */
 export function Stepper({ qty, onDec, onInc, label }) {
   return (
@@ -45,7 +66,8 @@ export function ItemRows({ group, catTitle, cart }) {
           <li key={it.id} className={line ? 'sel' : it.soldOut ? 'out' : ''}>
             <div className="row-text">
               <strong>{it.name}</strong>
-              <small>{money(it.price)} each{it.min > 1 ? `, minimum ${it.min}` : ''}</small>
+              <small>{priceText(it)}</small>
+              {it.desc && <small className="row-desc">{it.desc}</small>}
             </div>
             {line ? (
               <Stepper qty={line.qty} label={it.name} onDec={() => cart.dec(it.id)} onInc={() => cart.add(it, catTitle)} />
@@ -74,6 +96,32 @@ export function ChinChinPanel({ cart, photos }) {
     id: `cc-${f}-${size.key}`, name: `${f} Chin-Chin, ${size.label}`,
     price: size.price, min: size.min, step: 1,
   }, 'Chin-Chin')
+
+  const chipsFor = (cat) => (
+    <div className="chips">
+      {cat.items.map(f => {
+        const l = line(f)
+        return (
+          <div key={f} className={`chip${l ? ' sel' : ''}`}>
+            <button type="button" disabled={SOLD_OUT_FLAVOURS.includes(f) && !l} onClick={() => !l && add(f)} aria-pressed={!!l}>
+              {l && <Icon name="check" size={14} stroke={2.6} />}{f}
+            </button>
+            {l && (
+              <span className="chip-qty">
+                <button type="button" onClick={() => cart.dec(l.id)} aria-label={`Fewer ${f}`}><Icon name="minus" size={12} stroke={3} /></button>
+                <output>{l.qty}</output>
+                <button type="button" onClick={() => add(f)} aria-label={`More ${f}`}><Icon name="plus" size={12} stroke={3} /></button>
+              </span>
+            )}
+          </div>
+        )
+      })}
+    </div>
+  )
+
+  const [catKey, setCatKey] = useState(CHINCHIN_CATEGORIES[0].key)
+  const activeCat = CHINCHIN_CATEGORIES.find(c => c.key === catKey) || CHINCHIN_CATEGORIES[0]
+  const activeMeta = flavours.find(f => f.key === activeCat.key)
 
   return (
     <>
@@ -105,6 +153,40 @@ export function ChinChinPanel({ cart, photos }) {
         {size.note ? `${size.note}. ` : ''}Baileys carries a small extra charge, we will confirm it with you.
       </p>
 
+      {photos ? (
+        <div className="flavour-grid cc-browser">
+          <div className="flavour-tabs">
+            {CHINCHIN_CATEGORIES.map(cat => {
+              const meta = flavours.find(f => f.key === cat.key)
+              const on = cat.key === catKey
+              const picked = cat.items.filter(f => line(f)).length
+              return (
+                <div key={cat.key} className={`flavour-tab${on ? ' active' : ''}`}>
+                  <button type="button" className="ft-head" aria-expanded={on} onClick={() => setCatKey(cat.key)}>
+                    <span className="ft-icon"><Icon name={meta?.icon === 'nut' ? 'sparkle' : (meta?.icon || 'cookie')} size={20} /></span>
+                    <h3>{cat.name}</h3>
+                    {picked > 0 && <em className="acc-count">{picked} added</em>}
+                    <span className="ft-count">{cat.items.length} flavours</span>
+                  </button>
+                  <div className="ft-thumb"><img src={meta?.image} alt="" loading="lazy" decoding="async" /></div>
+                  <div className="ft-pick">{chipsFor(cat)}</div>
+                </div>
+              )
+            })}
+            <div className="flavour-price-badge">
+              <span>{activeCat.name}</span><span style={{ opacity: 0.3 }}>·</span><strong>from $10</strong>
+            </div>
+          </div>
+          <div className="flavour-visual">
+            <AnimatePresence mode="wait">
+              <motion.img key={activeCat.key} src={activeMeta?.image} alt={activeMeta?.alt || activeCat.name}
+                initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.03 }}
+                transition={{ duration: 0.32, ease: [0.2, 0.7, 0.3, 1] }} />
+            </AnimatePresence>
+          </div>
+        </div>
+      ) : (
+        <>
       {CHINCHIN_CATEGORIES.map((cat, i) => {
         const picked = cat.items.filter(f => line(f)).length
         return (
@@ -132,6 +214,8 @@ export function ChinChinPanel({ cart, photos }) {
           </Accordion>
         )
       })}
+        </>
+      )}
     </>
   )
 }
@@ -163,12 +247,15 @@ export function ItemPicker({ cart, only, dark = false }) {
         {active.key === 'chinchin' ? <ChinChinPanel cart={cart} /> : (
           <>
             <p className="picker-blurb">{active.blurb}</p>
+            {active.moq && <MoqNotice cart={cart} rule={active.moq} />}
             {active.groups.map(g => (
               <div key={g.title} className="flavour-block">
                 <h4>{g.title}</h4>
+                {g.note && <p className="picker-note">{g.note}</p>}
                 <ItemRows group={g} catTitle={active.title} cart={cart} />
               </div>
             ))}
+            {active.options && <PuffOptions options={active.options} />}
             {active.footnote && <p className="picker-note">{active.footnote}</p>}
           </>
         )}
@@ -177,9 +264,25 @@ export function ItemPicker({ cart, only, dark = false }) {
   )
 }
 
+export function PuffOptions({ options }) {
+  return (
+    <div className="pp-options">
+      {options.map(o => (
+        <p key={o.label}><b>{o.label}:</b> {o.items.join(', ')}</p>
+      ))}
+    </div>
+  )
+}
+
 export function CartSummary({ cart, empty = 'Nothing added yet.' }) {
   if (!cart.list.length) return <p className="cart-empty">{empty}</p>
   return (
+    <>
+    {cart.shortfalls.map(f => (
+      <p key={f.key} className="moq-notice warn" role="alert">
+        <Icon name="clock" size={16} stroke={2.4} /> Add {f.need} more {f.noun} to reach the minimum of {f.total}.
+      </p>
+    ))}
     <ul className="cart-lines">
       {cart.list.map(l => (
         <li key={l.id}>
@@ -193,5 +296,6 @@ export function CartSummary({ cart, empty = 'Nothing added yet.' }) {
         </li>
       ))}
     </ul>
+    </>
   )
 }

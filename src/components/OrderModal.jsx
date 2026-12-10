@@ -89,7 +89,8 @@ export default function OrderModal({ open, onClose, cart, step = 1, onStep }) {
   useEffect(() => { bodyRef.current?.scrollTo({ top: 0 }) }, [step])
 
   const occasionLabel = OCCASIONS.find(o => o.key === occasion)?.label
-  const canSend = name.trim() && (phone.trim() || email.trim())
+  const moqBlocked = cart.shortfalls.length > 0
+  const canSend = name.trim() && (phone.trim() || email.trim()) && !moqBlocked
 
   const text = useMemo(() => {
     const L = ["Hi Estelle's Delight, I'd like to place an order.", '']
@@ -294,9 +295,10 @@ export default function OrderModal({ open, onClose, cart, step = 1, onStep }) {
                           </label>
                         </div>
                         <label className="field"><span>Notes</span>
-                          <textarea rows={3} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Mocktail flavours, glaze toppings, allergies, gift wrapping..." />
+                          <textarea rows={3} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Glaze and toppings, pack label message, allergies, delivery notes" />
                         </label>
-                        {touched && !canSend && <p className="form-error">Please add your name and a phone number or email.</p>}
+                        {moqBlocked && <p className="form-error">{cart.shortfalls.map(f => `Add ${f.need} more ${f.noun} (minimum ${f.total}).`).join(' ')} Go back to the Items step to add them.</p>}
+                        {touched && !moqBlocked && !canSend && <p className="form-error">Please add your name and a phone number or email.</p>}
 
                         <div className="send-row">
                           {ORDER_ENDPOINT && (
@@ -347,7 +349,7 @@ export default function OrderModal({ open, onClose, cart, step = 1, onStep }) {
                   {cart.count > 0 ? <><small>{cart.list.length} {cart.list.length === 1 ? 'item' : 'items'}</small><b>{money(cart.total)}</b></> : <small>No items yet</small>}
                 </div>
                 {step < 4 && (
-                  <button type="button" className="ow-next" onClick={goNext} disabled={step === 2 && cart.count === 0}>
+                  <button type="button" className="ow-next" onClick={goNext} disabled={step === 2 && (cart.count === 0 || moqBlocked)}>
                     Continue <Icon name="arrow" size={18} />
                   </button>
                 )}

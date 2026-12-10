@@ -8,7 +8,7 @@ import chinImg    from '../assets/images/IMG-20260927-WA0292.jpg'
 const items = [
   { icon: 'chef',  title: 'Made fresh, by hand', desc: 'Pies baked, puff-puff fried and skewers grilled in small batches, never sitting on a shelf.' },
   { icon: 'leaf',  title: 'Honest ingredients',  desc: 'Full cream milk, real butter, whole nuts and fruit. No shortcuts, in a snack or in a platter.' },
-  { icon: 'gift',  title: 'Made for moments',    desc: 'Gift boxes, party platters, favours and corporate orders, packed to look as good as they taste.' },
+  { icon: 'gift',  title: 'Made for moments',    desc: 'Party platters, event packs, personalised labels and corporate orders, packed to look as good as they taste.' },
   { icon: 'truck', title: 'Delivery or pickup',  desc: 'Order online, we confirm within 24 hours and bring it to your door or have it ready for you.' },
 ]
 
@@ -19,7 +19,7 @@ export default function Quality() {
       <div className="wrap">
         <div className="quality-grid">
           <Reveal className="qg-mosaic">
-            <img className="m1" src={piesBox} alt="Gift-boxed pastries with a ribbon" loading="lazy" decoding="async" />
+            <img className="m1" src={piesBox} alt="Personalised event pack tied with a ribbon" loading="lazy" decoding="async" />
             <img className="m2" src={drinksImg} alt="Cans of fresh mocktails" loading="lazy" decoding="async" />
             <img className="m3" src={platterImg} alt="Box of spring rolls, samosas and grilled chicken" loading="lazy" decoding="async" />
             <img className="m4" src={chinImg} alt="Chin-Chin jars and pouches" loading="lazy" decoding="async" />

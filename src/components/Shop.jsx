@@ -1,30 +1,52 @@
 import { useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal.jsx'
 import Icon from './Icon.jsx'
-import { ItemRows, ChinChinPanel, Accordion, isWide } from './OrderParts.jsx'
-import { CATALOGUE, WHATSAPP, money } from '../data/menu.js'
+import { ItemRows, ChinChinPanel, Accordion, Stepper, MoqNotice, PuffOptions, isWide } from './OrderParts.jsx'
+import { CATALOGUE, MOQ_RULES, money } from '../data/menu.js'
 import { goShop } from '../lib/route.js'
 
 // photos
 import shopBg from '../assets/images/shop-bg.webp'
-import pies1 from '../assets/images/pies-tray-1.webp'
-import pies2 from '../assets/images/pies-tray-2.webp'
-import pies3 from '../assets/images/pies-tray-3.webp'
+import pies1 from '../assets/images/pie-mini-new.webp'
+import pies2 from '../assets/images/pie-medium-new.webp'
+import pies3 from '../assets/images/pie-large-new.webp'
 import bites from '../assets/images/IMG-20260927-WA0281.jpg'
 import grills from '../assets/images/IMG-20260927-WA0277.jpg'
-import classic from '../assets/images/IMG-20260927-WA0266.jpg'
+import classic from '../assets/images/puffpuff-plain.webp'
 import sweet from '../assets/images/puffpuff-strawberry.webp'
-import cans from '../assets/images/IMG-20260927-WA0269.jpg'
-import platter from '../assets/images/IMG-20260927-WA0267.jpg'
-import eventBox from '../assets/images/IMG-20260927-WA0279.jpg'
-import giftBox from '../assets/images/IMG-20260927-WA0273.jpg'
-import cc100 from '../assets/images/cc-100g-tight.jpg'
-import cc800 from '../assets/images/IMG-20260927-WA0308.jpg'
-import cc2l from '../assets/images/IMG-20260927-WA0292.jpg'
+import cc100 from '../assets/images/cc-100g-four.webp'
+import cc800 from '../assets/images/cc-800g-new.webp'
+import cc2l from '../assets/images/cc-2l-new.webp'
 import cc35 from '../assets/images/IMG-20260927-WA0303.jpg'
 import cc51 from '../assets/images/IMG-20260927-WA0287.jpg'
+import dTropical from '../assets/images/drink-tropical-glow.webp'
+import dApricot from '../assets/images/drink-apricot-blush.webp'
+import dPeach from '../assets/images/drink-peach-whisper.webp'
+import dJade from '../assets/images/drink-jade-rush.webp'
+import dViolet from '../assets/images/drink-violet-bloom.webp'
+import dZobo from '../assets/images/drink-zobo.webp'
+import dPouch from '../assets/images/drink-pouch-5l.webp'
+import drinksLineup from '../assets/images/drinks-lineup.webp'
+import platterDelight from '../assets/images/platter-delight.webp'
+import platterMega from '../assets/images/platter-mega.webp'
+import evNibbles from '../assets/images/event-nibbles.webp'
+import evMunchies from '../assets/images/event-munchies.webp'
+import evAddons from '../assets/images/event-addons.webp'
+import pack1 from '../assets/images/pack-1.webp'
+import pack2 from '../assets/images/pack-2.webp'
+import pack3 from '../assets/images/pack-3.webp'
+import pack4 from '../assets/images/pack-4.webp'
+import pack5 from '../assets/images/pack-5.webp'
+import dessert from '../assets/images/puff-dessert-box.webp'
+import dessert2 from '../assets/images/puff-dessert-full.webp'
 
-const PHOTO = { p1: pies1, p2: pies2, p3: pies3, bites, grills, classic, sweet, cans }
+const PHOTO = { p1: pies1, p2: pies2, p3: pies3, bites, grills, classic, sweet, addons: evAddons }
+const ITEM_IMG = {
+  tropical: dTropical, apricot: dApricot, peach: dPeach, jade: dJade, violet: dViolet, zobo: dZobo, pouch: dPouch,
+  delight: platterDelight, mega: platterMega, nibbles: evNibbles, munchies: evMunchies,
+  pack1, pack2, pack3, pack4, pack5, dessert, dessert2,
+}
+const BANNER = { drinks: { img: drinksLineup, alt: 'The REFRESH range: Tropical Glow, Apricot Blush, Peach Whisper, Jade Rush and Violet Bloom' } }
 const CC_PHOTOS = { '100g': cc100, '800g': cc800, '2L': cc2l, '3.5L': cc35, '5.1L': cc51 }
 
 const TABS = [
@@ -34,20 +56,53 @@ const TABS = [
   { key: 'smallchops', label: 'Small Chops & Grills', icon: 'box' },
   { key: 'puffpuff',   label: 'Puff-Puff',          icon: 'ball' },
   { key: 'drinks',     label: 'Drinks',             icon: 'cup' },
-  { key: 'platters',   label: 'Platters & Events',  icon: 'gift' },
+  { key: 'platters',   label: 'Platters',           icon: 'box' },
+  { key: 'events',     label: 'Events',             icon: 'gift' },
 ]
 
-const ENQUIRE = [
-  { img: platter,  title: 'Party platters', text: 'Small chops, grills and sides packed into boxes sized to your guest list.', msg: "Hi Estelle's Delight, I'd like a quote for a party platter." },
-  { img: eventBox, title: 'Event packs and favours', text: 'Individually boxed packs with personalised labels, ready to hand out.', msg: "Hi Estelle's Delight, I'd like to order personalised event packs." },
-  { img: giftBox,  title: 'Gift boxes', text: 'Ribboned pastry boxes for baptisms, birthdays and thank-yous.', msg: "Hi Estelle's Delight, I'd like to order gift boxes." },
-]
-
-const Heart = () => (
-  <svg className="shop-heart" width="26" height="24" viewBox="0 0 24 22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M12 20.5C5 15.6 2.2 12.3 2.2 8.4 2.2 5.5 4.4 3.4 7 3.4c2 0 3.8 1.1 5 3.1 1.2-2 3-3.1 5-3.1 2.6 0 4.8 2.1 4.8 5 0 3.9-2.8 7.2-9.8 12.1z" />
-  </svg>
-)
+/** Rows with a photo each: drinks, platters, event packs, add-ons. Same cart rules as every other item. */
+function ProductTable({ group, catTitle, cart }) {
+  const hasImg = group.items.some(it => it.img)
+  return (
+    <div className="ptable">
+      <div className="ptable-top">
+        <div>
+          <h3>{group.title}</h3>
+          {group.note && <p className="ptable-note">{group.note}</p>}
+        </div>
+        {group.photo && <img className="ptable-photo" src={PHOTO[group.photo]} alt="" loading="lazy" decoding="async" />}
+      </div>
+      <ul className={`ptable-rows${hasImg ? '' : ' no-img'}`}>
+        <li className="ptable-head" aria-hidden="true">
+          {hasImg && <span />}<span>Item</span><span>Price</span><span>Minimum</span><span />
+        </li>
+        {group.items.map(it => {
+          const line = cart.lines[it.id]
+          return (
+            <li key={it.id} className={line ? 'sel' : ''}>
+              {hasImg && <div className="pt-img">{it.img && <img src={ITEM_IMG[it.img]} alt="" loading="lazy" decoding="async" />}</div>}
+              <div className="pt-info">
+                <strong>{it.name}</strong>
+                {it.desc && <p>{it.desc}</p>}
+              </div>
+              <div className="pt-price"><b>{money(it.price)}</b><span>{it.unit || 'each'}</span></div>
+              <div className="pt-min">{it.moqKey ? `${MOQ_RULES[it.moqKey].total} in total` : it.min > 1 ? `${it.min}` : 'None'}</div>
+              <div className="pt-act">
+                {line ? (
+                  <Stepper qty={line.qty} label={it.name} onDec={() => cart.dec(it.id)} onInc={() => cart.add(it, catTitle)} />
+                ) : (
+                  <button type="button" className="row-add" onClick={() => cart.add(it, catTitle)}>
+                    <Icon name="plus" size={14} stroke={2.6} /> Add {it.min > 1 ? it.min : ''}
+                  </button>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  )
+}
 
 function Card({ img, title, sub, children, collapsible = false, defaultOpen = true, count = 0 }) {
   return (
@@ -104,8 +159,6 @@ export default function Shop({ cat, cart, onCart }) {
         <div className="shop-hero-bg" ref={bgRef} aria-hidden="true">
           <img src={shopBg} alt="" decoding="async" fetchpriority="high" />
         </div>
-        <p className="shop-scribble shop-scribble-l" aria-hidden="true">Real Ingredients<br />Better Taste <Heart /></p>
-        <p className="shop-scribble shop-scribble-r" aria-hidden="true">Small Bites<br />Big Joy <Heart /></p>
         <div className="wrap shop-hero-in">
           <p className="kicker">The shop</p>
           <h1><span>Fresh from our kitchen.</span></h1>
@@ -143,37 +196,32 @@ export default function Shop({ cat, cart, onCart }) {
           </Reveal>
         )}
 
-        {CATALOGUE.filter(c => show(c.key)).map(c => (
-          <Reveal as="section" key={c.key} className="shop-sec">
-            <div className="shop-sec-head"><h2>{c.title}</h2><p>{c.blurb}</p></div>
-            <div className="shop-grid">
-              {c.groups.map((g, i) => (
-                <Card key={g.title} img={PHOTO[g.photo]} title={g.title} collapsible
-                      defaultOpen={i === 0 || isWide()}
-                      count={g.items.filter(it => cart.lines[it.id]).length}>
-                  <ItemRows group={g} catTitle={c.title} cart={cart} />
-                </Card>
-              ))}
-            </div>
-            {c.footnote && <p className="shop-note">{c.footnote}</p>}
-          </Reveal>
-        ))}
-
-        {show('platters') && (
-          <Reveal as="section" className="shop-sec">
-            <div className="shop-sec-head"><h2>Platters and events</h2><p>Priced to your guest count, so we quote these personally.</p></div>
-            <div className="shop-grid">
-              {ENQUIRE.map(e => (
-                <Card key={e.title} img={e.img} title={e.title} sub={e.text}>
-                  <a className="btn btn-solid shop-enq" target="_blank" rel="noreferrer"
-                     href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(e.msg)}`}>
-                    <Icon name="whatsapp" size={18} /> Ask for a quote
-                  </a>
-                </Card>
-              ))}
-            </div>
-          </Reveal>
-        )}
+        {CATALOGUE.filter(c => show(c.key)).map(c => {
+          const cards = c.groups.filter(g => g.display !== 'table')
+          const tables = c.groups.filter(g => g.display === 'table')
+          const banner = BANNER[c.key]
+          return (
+            <Reveal as="section" key={c.key} className="shop-sec">
+              <div className="shop-sec-head"><h2>{c.title}</h2><p>{c.blurb}</p></div>
+              {c.moq && <MoqNotice cart={cart} rule={c.moq} />}
+              {banner && <img className="shop-banner" src={banner.img} alt={banner.alt} loading="lazy" decoding="async" />}
+              {cards.length > 0 && (
+                <div className="shop-grid">
+                  {cards.map((g, i) => (
+                    <Card key={g.title} img={PHOTO[g.photo]} title={g.title} collapsible
+                          defaultOpen={i === 0 || isWide()}
+                          count={g.items.filter(it => cart.lines[it.id]).length}>
+                      <ItemRows group={g} catTitle={c.title} cart={cart} />
+                    </Card>
+                  ))}
+                </div>
+              )}
+              {tables.map(g => <ProductTable key={g.title} group={g} catTitle={c.title} cart={cart} />)}
+              {c.options && <PuffOptions options={c.options} />}
+              {c.footnote && <p className="shop-note">{c.footnote}</p>}
+            </Reveal>
+          )
+        })}
       </div>
       </div>
 

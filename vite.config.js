@@ -40,7 +40,7 @@ function seo(siteUrl) {
       this.emitFile({ type: 'asset', fileName: 'robots.txt',
         source: `User-agent: *\nAllow: /\n${url ? `\nSitemap: ${url}/sitemap.xml\n` : ''}` })
       if (!url) return
-      const paths = ['/', '/shop', ...['chinchin', 'pies', 'smallchops', 'platters', 'puffpuff', 'drinks'].map(c => `/shop/${c}`)]
+      const paths = ['/', '/shop', ...['chinchin', 'pies', 'smallchops', 'platters', 'events', 'puffpuff', 'drinks'].map(c => `/shop/${c}`)]
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(p => `  <url><loc>${url}${p}</loc></url>`).join('\n')}\n</urlset>\n` })
     },

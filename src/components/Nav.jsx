@@ -7,10 +7,10 @@ const links = [
   { href: '#story',    label: 'Our Story', id: 'story'    },
   { href: '#flavours', label: 'Chin-Chin', id: 'flavours' },
   { href: '#catering', label: 'Catering',  id: 'catering' },
+  { href: '#pack',     label: 'Build your pack', id: 'pack', hot: true },
   { href: '#contact',  label: 'Contact',   id: 'contact'  },
 ]
-// 'pack' has no nav link, but passing it should clear the previous highlight.
-const anchors = [...links.filter(l => !l.href.startsWith('#/')), { id: 'pack' }]
+const anchors = links.filter(l => !l.href.startsWith('#/'))
 
 export default function Nav({ page, cartCount, onCartClick, onOrderClick }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -40,7 +40,7 @@ export default function Nav({ page, cartCount, onCartClick, onOrderClick }) {
       }
       // At the very bottom the short footer can never reach the line, so call it Contact.
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48
-      setActiveId(atBottom ? 'contact' : (current === 'pack' ? '' : current))
+      setActiveId(atBottom ? 'contact' : current)
     }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -73,7 +73,7 @@ export default function Nav({ page, cartCount, onCartClick, onOrderClick }) {
           <div id="nav-links" className={`nav-pill${menuOpen ? ' open' : ''}`}>
             {links.map((l) => (
               <a key={l.href} href={l.href}
-                 className={`navlink${activeId === l.id ? ' active' : ''}`}
+                 className={`navlink${activeId === l.id ? ' active' : ''}${l.hot ? ' navlink-hot' : ''}`}
                  aria-current={activeId === l.id ? 'true' : undefined}
                  onClick={() => { setMenuOpen(false); setActiveId(l.id) }}>
                 {l.label}

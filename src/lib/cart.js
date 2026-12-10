@@ -1,5 +1,5 @@
 import { useState, useCallback, useMemo, useEffect } from 'react'
-import { CATALOGUE, CHINCHIN_SIZES, SOLD_OUT_FLAVOURS } from '../data/menu.js'
+import { CATALOGUE, CHINCHIN_SIZES, SOLD_OUT_FLAVOURS, MOQ_RULES } from '../data/menu.js'
 
 const KEY = 'ed-cart-v1'
 const MAX_AGE = 7 * 24 * 60 * 60 * 1000   // forget carts older than a week
@@ -74,5 +74,11 @@ export function useCart() {
   const total = useMemo(() => list.reduce((s, l) => s + l.qty * l.price, 0), [list])
   const count = useMemo(() => list.reduce((s, l) => s + l.qty, 0), [list])
 
-  return { lines, list, total, count, add, dec, remove, clear }
+  // Minimums that span several items, e.g. "6 cans, any mix". Only flagged once something from the group is in the cart.
+  const shortfalls = useMemo(() => Object.entries(MOQ_RULES).map(([key, r]) => {
+    const have = list.filter(l => l.moqKey === key).reduce((n, l) => n + l.qty, 0)
+    return have > 0 && have < r.total ? { key, have, total: r.total, need: r.total - have, noun: r.noun } : null
+  }).filter(Boolean), [list])
+
+  return { lines, list, total, count, add, dec, remove, clear, shortfalls }
 }

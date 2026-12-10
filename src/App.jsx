@@ -2,6 +2,7 @@ import { useState, useCallback, useRef } from 'react'
 import Nav           from './components/Nav.jsx'
 import Hero          from './components/Hero.jsx'
 import SignatureMenu from './components/SignatureMenu.jsx'
+import PackBanner    from './components/PackBanner.jsx'
 import Highlights    from './components/Highlights.jsx'
 import Story         from './components/Story.jsx'
 import Quality       from './components/Quality.jsx'
@@ -53,13 +54,14 @@ export default function App() {
         <>
           <Hero />
           <SignatureMenu />
+          <PackBanner onBuild={build} count={cart.list.length} />
           <Highlights />
           <Story />
           <Quality />
           <Flavours />
           <BuildPack cart={cart} onBuild={build} onReview={checkout} onImageClick={setLightboxSrc} />
           <Catering onImageClick={setLightboxSrc} />
-          <Training />
+          <Training onImageClick={setLightboxSrc} />
           <FanGallery />
           <FAQ />
         </>

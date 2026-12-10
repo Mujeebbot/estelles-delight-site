@@ -13,7 +13,7 @@ const faqs = [
   },
   {
     q: 'Do you offer delivery?',
-    a: 'We offer delivery or pickup from Perth, Western Australia. A delivery fee applies and depends on your location. Message us on WhatsApp or email and we will confirm the details with your order.',
+    a: 'We offer delivery or pickup from Perth, Western Australia. Pickup is free. A delivery fee applies and depends on your location. Message us on WhatsApp or email and we will confirm the details with your order.',
   },
   {
     q: 'What sizes do the meat pies come in?',
@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: 'Can I order for an event or party?',
-    a: 'Absolutely! We cater for corporate events, birthdays, weddings, and market stalls. Our small chops, grills, and grazing boxes are designed for events of any size. Reach out early for bulk orders.',
+    a: 'Absolutely! We cater for corporate events, birthdays, weddings, and market stalls. Choose a Delight Platter ($200) or Mega Munch Platter ($250), the event menu (Nibbles $15, Munchies $25, minimum 50), or boxed small chops packs from $9 with your name, message or logo on the label at no extra cost. Reach out early for bulk orders.',
   },
   {
     q: 'How do I order?',
@@ -29,11 +29,11 @@ const faqs = [
   },
   {
     q: 'Are the mocktails and Zobo drinks available in cans?',
-    a: 'Yes. Our mocktails come in 350ml cans and our signature Tropical Citrus Zobo in 500ml cans, both at $10 per can. Minimum order of 6 cans. Perfect for events and parties.',
+    a: 'Yes. Our REFRESH mocktails (Tropical Glow, Apricot Blush, Peach Whisper, Jade Rush and Violet Bloom) come in 350ml cans at $12 each, and our Tropical Citrus Zobo is a 500ml can at $10. The minimum order is 6 cans in any combination. For parties there is also a 5L Mocktail Pouch at $150.',
   },
   {
-    q: 'Do you offer training or workshops?',
-    a: 'Yes! Estelle\'s Delight offers hands-on Chin-Chin making workshops. Whether you\'re curious about the craft or want to start your own snack business, reach out to us to find out about upcoming sessions.',
+    q: 'Can you teach me to start my own chin-chin business?',
+    a: 'Yes. Our Learn with us section covers the Chin-Chin Business Program ($200 USD, online on Telegram), Food Brand Builder mentorship sessions ($150, $200 or $500 USD) and the Chin-Chin Cutter machine ($350 USD, free logo customisation, worldwide shipping). Message us to enrol.',
   },
 ]
 

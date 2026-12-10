@@ -44,7 +44,8 @@ export default function CartDrawer({ open, onClose, cart, onCheckout, onBrowse, 
                 <div className="cd-foot">
                   <div className="cd-total"><span>Subtotal</span><b>{money(cart.total)}</b></div>
                   <small>Delivery fee, if any, is confirmed with you at checkout.</small>
-                  <button type="button" className="cd-checkout" onClick={onCheckout}>Checkout <Icon name="arrow" size={18} /></button>
+                  {cart.shortfalls.length > 0 && <small className="cd-warn">Add {cart.shortfalls.map(f => `${f.need} more ${f.noun}`).join(' and ')} to check out.</small>}
+                  <button type="button" className="cd-checkout" onClick={onCheckout} disabled={cart.shortfalls.length > 0}>Checkout <Icon name="arrow" size={18} /></button>
                   <button type="button" className="cd-build" onClick={onBuild}>Build your pack</button>
                   <div className="cd-links">
                     <button type="button" onClick={onBrowse}>Keep shopping</button>
