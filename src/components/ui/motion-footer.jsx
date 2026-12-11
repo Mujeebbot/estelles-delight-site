@@ -520,7 +520,7 @@ export function CinematicFooter() {
 
                 <MagneticButton
                   as="a"
-                  href="mailto:estelledelight@gmail.com"
+                  href="mailto:estellesdelight@gmail.com"
                   className="footer-glass-pill"
                   style={s.pill}
                 >
@@ -574,7 +574,7 @@ export function CinematicFooter() {
               <div style={s.contactLine}>
                 <a href="tel:+61426921991" style={s.contactLine_link}>+61 426 921 991</a>
                 <span style={s.contactLine_dot}>·</span>
-                <a href="mailto:estelledelight@gmail.com" style={s.contactLine_link}>estelledelight@gmail.com</a>
+                <a href="mailto:estellesdelight@gmail.com" style={s.contactLine_link}>estellesdelight@gmail.com</a>
                 <span style={s.contactLine_dot}>·</span>
                 <span>Perth, Western Australia</span>
               </div>

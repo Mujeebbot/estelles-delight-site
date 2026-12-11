@@ -79,7 +79,7 @@ index.html         Vite HTML entry (fonts + meta tags)
 - Doodle background: add the class `doodled` to any section.
 
 ## Newsletter: how to actually receive sign-ups
-Without setup, the form opens the visitor's email app addressed to estelledelight@gmail.com (you only get an email if they press Send; nobody gets a welcome email).
+Without setup, the form opens the visitor's email app addressed to estellesdelight@gmail.com (you only get an email if they press Send; nobody gets a welcome email).
 To collect sign-ups automatically:
 1. Create a free form at formspree.io (or any service that accepts a JSON POST).
 2. Create a `.env` file in the project root with: `VITE_NEWSLETTER_ENDPOINT=https://formspree.io/f/yourFormId`

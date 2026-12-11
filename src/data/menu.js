@@ -2,7 +2,7 @@
 // Taken from the Estelle's Delight menu posters. Edit here and every section updates.
 
 export const WHATSAPP = '61426921991'
-export const EMAIL = 'estelledelight@gmail.com'
+export const EMAIL = 'estellesdelight@gmail.com'
 
 export const CHINCHIN_SIZES = [
   { key: '100g',  label: '100g pack',   price: 10,  min: 5, note: 'Minimum 5 packs per flavour' },
@@ -85,17 +85,12 @@ export const CATALOGUE = [
         { id: 'pp-choc',     name: 'Chocolate',      price: 1.5, min: 30, step: 10 },
         { id: 'pp-chocchip', name: 'Chocolate chip', price: 1.5, min: 30, step: 10 },
       ]},
-      { title: 'Puff-puff dessert boxes', display: 'table', note: 'Choose your glaze or dusting, then your toppings. Tell us your picks in the order notes.', items: [
-        { id: 'pp-box30', name: 'Box of 30', price: 50,  min: 1, step: 1, img: 'dessert', desc: '3 varieties, 10 of each, or 2 varieties, 15 of each' },
-        { id: 'pp-box60', name: 'Box of 60', price: 100, min: 1, step: 1, img: 'dessert2', desc: '3 varieties, 20 of each' },
+      // Built on the site: the customer picks a glaze or dusting and a topping for each variety (see DESSERT below).
+      { title: 'Puff-puff dessert boxes', builder: 'dessert', note: 'Pick your box, then choose a glaze or dusting and a topping for each variety.', items: [
+        { id: 'pp-box30', name: 'Box of 30', price: 50,  min: 1, step: 1 },
+        { id: 'pp-box60', name: 'Box of 60', price: 100, min: 1, step: 1 },
       ]},
     ],
-    options: [
-      { label: 'Glazes',   items: ['Pistachio', 'White chocolate', 'Milk chocolate', 'Lotus Biscoff'] },
-      { label: 'Dustings', items: ['Cinnamon sugar', 'Milk coating'] },
-      { label: 'Toppings', items: ['Oreos', 'Biscoff', 'Pistachios', 'Strawberry', 'Chocolate pieces'] },
-    ],
-    footnote: 'Glaze toppings on classic or sweet puff-puff (chocolate, strawberry, caramel, lotus, Oreo, Biscoff, sprinkles) are an extra $10 per 30 pieces. Add it in your notes.',
   },
   {
     key: 'drinks', title: 'Mocktails & Zobo', icon: 'cup',
@@ -155,6 +150,19 @@ export const CATALOGUE = [
     ],
   },
 ]
+
+// Options for the puff-puff dessert box builder.
+export const DESSERT = {
+  boxes: [
+    { id: 'pp-box30', name: 'Box of 30', price: 50,  modes: [{ varieties: 3, each: 10 }, { varieties: 2, each: 15 }] },
+    { id: 'pp-box60', name: 'Box of 60', price: 100, modes: [{ varieties: 3, each: 20 }] },
+  ],
+  bases: [
+    { label: 'Glazes',   items: ['Pistachio glaze', 'White chocolate glaze', 'Milk chocolate glaze', 'Lotus Biscoff glaze'] },
+    { label: 'Dustings', items: ['Cinnamon sugar dusting', 'Milk coating'] },
+  ],
+  toppings: ['Oreos', 'Biscoff', 'Pistachios', 'Strawberry', 'Chocolate pieces'],
+}
 
 export const OCCASIONS = [
   { key: 'wedding',    label: 'Wedding',      icon: 'rings' },

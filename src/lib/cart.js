@@ -9,6 +9,11 @@ const CATALOGUE_ITEMS = Object.fromEntries(
   CATALOGUE.flatMap(c => c.groups.flatMap(g => g.items.map(it => [it.id, { ...it, group: c.title }])))
 )
 function fresh(line) {
+  if (line.id.includes('~')) {                          // configured item, e.g. a dessert box with chosen glaze and toppings
+    const root = CATALOGUE_ITEMS[line.id.split('~')[0]]
+    if (!root || root.soldOut || !Array.isArray(line.detail)) return null
+    return { ...root, id: line.id, name: String(line.name), detail: line.detail.map(String), qty: line.qty }
+  }
   const base = CATALOGUE_ITEMS[line.id]
   if (base) return base.soldOut ? null : { ...base, qty: line.qty }
   const m = /^cc-(.+)-([^-]+)$/.exec(line.id)           // chin-chin: cc-<flavour>-<sizeKey>

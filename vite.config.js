@@ -18,7 +18,7 @@ function seo(siteUrl) {
         description: 'West African snacks handmade in Perth: chin-chin, meat pies, puff-puff, small chops, drinks and catering.',
         servesCuisine: 'West African',
         telephone: '+61426921991',
-        email: 'estelledelight@gmail.com',
+        email: 'estellesdelight@gmail.com',
         areaServed: { '@type': 'City', name: 'Perth, Western Australia' },
         priceRange: '$$',
       }

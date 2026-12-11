@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import Icon from './Icon.jsx'
-import { CATALOGUE, CHINCHIN_SIZES, CHINCHIN_CATEGORIES, SOLD_OUT_FLAVOURS, MOQ_RULES, money } from '../data/menu.js'
+import { CATALOGUE, CHINCHIN_SIZES, CHINCHIN_CATEGORIES, SOLD_OUT_FLAVOURS, MOQ_RULES, DESSERT, money } from '../data/menu.js'
 import { flavours } from '../data/flavours.js'
 
 /** Open/close section with a chevron. Shows a small count when something inside is in the cart. */
@@ -252,13 +252,103 @@ export function ItemPicker({ cart, only, dark = false }) {
               <div key={g.title} className="flavour-block">
                 <h4>{g.title}</h4>
                 {g.note && <p className="picker-note">{g.note}</p>}
-                <ItemRows group={g} catTitle={active.title} cart={cart} />
+                {g.builder ? <DessertBuilder cart={cart} catTitle={active.title} /> : <ItemRows group={g} catTitle={active.title} cart={cart} />}
               </div>
             ))}
             {active.options && <PuffOptions options={active.options} />}
             {active.footnote && <p className="picker-note">{active.footnote}</p>}
           </>
         )}
+      </div>
+    </div>
+  )
+}
+
+const hashCode = (str) => { let h = 0; for (const c of str) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36) }
+
+/** Puff-puff dessert boxes: the customer chooses a glaze or dusting and a topping for every variety. */
+export function DessertBuilder({ cart, catTitle, images = {} }) {
+  const [boxId, setBoxId] = useState(DESSERT.boxes[0].id)
+  const [modeIdx, setModeIdx] = useState(0)
+  const [picks, setPicks] = useState([])
+  const [added, setAdded] = useState(false)
+  const box = DESSERT.boxes.find(b => b.id === boxId)
+  const mode = box.modes[Math.min(modeIdx, box.modes.length - 1)]
+  const slots = Array.from({ length: mode.varieties }, (_, i) => picks[i] || {})
+  const combos = slots.map(s => (s.base && s.top ? `${s.base} + ${s.top}` : null))
+  const complete = combos.every(Boolean)
+  const dupes = complete && new Set(combos).size < combos.length
+  const pick = (i, key, val) => { setAdded(false); setPicks(p => { const n = [...p]; n[i] = { ...(n[i] || {}), [key]: val }; return n }) }
+  const chooseBox = (id) => { setBoxId(id); setModeIdx(0); setPicks([]); setAdded(false) }
+
+  const addBox = () => {
+    if (!complete || dupes) return
+    const detail = combos.map((c, i) => `Variety ${i + 1}: ${c}`)
+    const id = `${box.id}~${hashCode([mode.varieties, ...combos].join('|'))}`
+    cart.add({ id, name: `${box.name}, ${mode.varieties} varieties (${mode.each} of each)`, price: box.price, min: 1, step: 1, detail }, catTitle)
+    setPicks([]); setAdded(true)
+  }
+
+  return (
+    <div className="dessert-builder">
+      <p className="db-label"><b>1</b> Choose your box</p>
+      <div className="db-boxes">
+        {DESSERT.boxes.map(b => (
+          <button key={b.id} type="button" className={`db-box${b.id === boxId ? ' on' : ''}`} aria-pressed={b.id === boxId} onClick={() => chooseBox(b.id)}>
+            {images[b.id] && <img src={images[b.id]} alt="" loading="lazy" decoding="async" />}
+            <span><strong>{b.name}</strong><em>{money(b.price)}</em></span>
+          </button>
+        ))}
+      </div>
+
+      {box.modes.length > 1 && (
+        <>
+          <p className="db-label"><b>2</b> How many varieties?</p>
+          <div className="opt-chips">
+            {box.modes.map((m, i) => (
+              <button key={m.varieties} type="button" className={`opt-chip${i === modeIdx ? ' on' : ''}`} aria-pressed={i === modeIdx}
+                      onClick={() => { setModeIdx(i); setPicks([]); setAdded(false) }}>
+                {m.varieties} varieties, {m.each} of each
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
+      <p className="db-label"><b>{box.modes.length > 1 ? 3 : 2}</b> Build each variety ({mode.each} pieces each)</p>
+      <div className="db-varieties">
+        {slots.map((s, i) => (
+          <fieldset key={i} className="db-variety">
+            <legend>Variety {i + 1}</legend>
+            {DESSERT.bases.map(group => (
+              <div key={group.label} className="db-row">
+                <span>{group.label}</span>
+                <div className="opt-chips">
+                  {group.items.map(o => (
+                    <button key={o} type="button" className={`opt-chip${s.base === o ? ' on' : ''}`} aria-pressed={s.base === o} onClick={() => pick(i, 'base', o)}>{o}</button>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <div className="db-row">
+              <span>Topping</span>
+              <div className="opt-chips">
+                {DESSERT.toppings.map(o => (
+                  <button key={o} type="button" className={`opt-chip${s.top === o ? ' on' : ''}`} aria-pressed={s.top === o} onClick={() => pick(i, 'top', o)}>{o}</button>
+                ))}
+              </div>
+            </div>
+          </fieldset>
+        ))}
+      </div>
+
+      {dupes && <p className="moq-notice warn" role="alert"><Icon name="clock" size={16} stroke={2.4} /> Each variety should be different. Change one of your combinations.</p>}
+      <div className="db-foot">
+        <button type="button" className="db-add" onClick={addBox} disabled={!complete || dupes}>
+          <Icon name="plus" size={16} stroke={2.6} /> Add {box.name} to your order, {money(box.price)}
+        </button>
+        {!complete && <small>Choose a glaze or dusting and a topping for every variety.</small>}
+        {added && <small className="db-ok"><Icon name="check" size={14} stroke={2.6} /> Added. Build another, or open your cart.</small>}
       </div>
     </div>
   )
@@ -289,6 +379,7 @@ export function CartSummary({ cart, empty = 'Nothing added yet.' }) {
           <div className="cl-main">
             <strong>{l.name}</strong>
             <small>{l.qty} × {money(l.price)}</small>
+            {l.detail && <small className="cl-detail">{l.detail.join(' · ')}</small>}
           </div>
           <Stepper qty={l.qty} label={l.name} onDec={() => cart.dec(l.id)} onInc={() => cart.add(l, l.group)} />
           <b className="cl-total">{money(l.qty * l.price)}</b>

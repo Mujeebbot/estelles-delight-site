@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal.jsx'
 import Icon from './Icon.jsx'
-import { ItemRows, ChinChinPanel, Accordion, Stepper, MoqNotice, PuffOptions, isWide } from './OrderParts.jsx'
+import { ItemRows, ChinChinPanel, Accordion, Stepper, MoqNotice, DessertBuilder, isWide } from './OrderParts.jsx'
 import { CATALOGUE, MOQ_RULES, money } from '../data/menu.js'
 import { goShop } from '../lib/route.js'
 
@@ -46,6 +46,7 @@ const ITEM_IMG = {
   delight: platterDelight, mega: platterMega, nibbles: evNibbles, munchies: evMunchies,
   pack1, pack2, pack3, pack4, pack5, dessert, dessert2,
 }
+const CAN_KEYS = ['tropical', 'apricot', 'peach', 'jade', 'violet']
 const BANNER = { drinks: { img: drinksLineup, alt: 'The REFRESH range: Tropical Glow, Apricot Blush, Peach Whisper, Jade Rush and Violet Bloom' } }
 const CC_PHOTOS = { '100g': cc100, '800g': cc800, '2L': cc2l, '3.5L': cc35, '5.1L': cc51 }
 
@@ -80,7 +81,7 @@ function ProductTable({ group, catTitle, cart }) {
           const line = cart.lines[it.id]
           return (
             <li key={it.id} className={line ? 'sel' : ''}>
-              {hasImg && <div className="pt-img">{it.img && <img src={ITEM_IMG[it.img]} alt="" loading="lazy" decoding="async" />}</div>}
+              {hasImg && <div className={`pt-img${CAN_KEYS.includes(it.img) ? ' tall' : ''}`}>{it.img && <img src={ITEM_IMG[it.img]} alt="" loading="lazy" decoding="async" />}</div>}
               <div className="pt-info">
                 <strong>{it.name}</strong>
                 {it.desc && <p>{it.desc}</p>}
@@ -197,8 +198,9 @@ export default function Shop({ cat, cart, onCart }) {
         )}
 
         {CATALOGUE.filter(c => show(c.key)).map(c => {
-          const cards = c.groups.filter(g => g.display !== 'table')
+          const cards = c.groups.filter(g => g.display !== 'table' && !g.builder)
           const tables = c.groups.filter(g => g.display === 'table')
+          const builders = c.groups.filter(g => g.builder)
           const banner = BANNER[c.key]
           return (
             <Reveal as="section" key={c.key} className="shop-sec">
@@ -217,7 +219,12 @@ export default function Shop({ cat, cart, onCart }) {
                 </div>
               )}
               {tables.map(g => <ProductTable key={g.title} group={g} catTitle={c.title} cart={cart} />)}
-              {c.options && <PuffOptions options={c.options} />}
+              {builders.map(g => (
+                <div key={g.title} className="ptable">
+                  <div className="ptable-top"><div><h3>{g.title}</h3><p className="ptable-note">{g.note}</p></div></div>
+                  <DessertBuilder cart={cart} catTitle={c.title} images={{ 'pp-box30': dessert, 'pp-box60': dessert2 }} />
+                </div>
+              ))}
               {c.footnote && <p className="shop-note">{c.footnote}</p>}
             </Reveal>
           )

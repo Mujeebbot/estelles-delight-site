@@ -99,7 +99,10 @@ export default function OrderModal({ open, onClose, cart, step = 1, onStep }) {
     L.push(`Fulfilment: ${fulfil === 'delivery' ? `Delivery${address ? ` to ${address}` : ''}` : 'Pickup'}`)
     if (guests) L.push(`Guests: ${guests}`)
     L.push('', 'Items:')
-    cart.list.forEach(l => L.push(`- ${l.name} x${l.qty} = ${money(l.qty * l.price)}`))
+    cart.list.forEach(l => {
+      L.push(`- ${l.name} x${l.qty} = ${money(l.qty * l.price)}`)
+      if (l.detail) l.detail.forEach(d => L.push(`    ${d}`))
+    })
     L.push('', `Total: ${money(cart.total)} (before delivery fee)`, '', `Name: ${name}`)
     if (phone) L.push(`Phone: ${phone}`)
     if (email) L.push(`Email: ${email}`)
@@ -126,7 +129,7 @@ export default function OrderModal({ open, onClose, cart, step = 1, onStep }) {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           name, phone, email, occasion: occasionLabel || '', date, time, fulfilment: fulfil, address, guests, notes,
-          items: cart.list.map(l => ({ name: l.name, qty: l.qty, price: l.price, total: l.qty * l.price })),
+          items: cart.list.map(l => ({ name: l.name, detail: l.detail || null, qty: l.qty, price: l.price, total: l.qty * l.price })),
           total: cart.total, message: text, source: 'website',
         }),
       })
