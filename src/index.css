@@ -1523,3 +1523,8 @@ body.order-open .shop-bar { display: none; }
 @media (max-width: 640px) { .db-boxes { grid-template-columns: 1fr; } .dessert-builder { padding: 16px; } .db-add { width: 100%; justify-content: center; } }
 .pt-img.tall { width: 84px; height: 152px; justify-self: center; }
 @media (max-width: 760px) { .pt-img.tall { width: 68px; height: 128px; justify-self: start; } }
+
+/* ═════════ ROUND 16: full-height can thumbnails ═════════ */
+.pt-img.tall { width: 74px; height: 190px; justify-self: center; background: linear-gradient(180deg, #fff7e3, #f7e8c3); }
+.pt-img.tall img { object-fit: contain; }
+@media (max-width: 760px) { .pt-img.tall { width: 56px; height: 144px; justify-self: start; } }
